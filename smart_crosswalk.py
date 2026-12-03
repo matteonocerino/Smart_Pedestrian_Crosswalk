@@ -51,7 +51,13 @@ class SmartCrosswalk:
         Returns True if GPIO.HIGH (1), False if GPIO.LOW (0).
         Raises SmartCrosswalkError on invalid pin readings.
         """
-        pass
+        presence = GPIO.input(self.PIR_PIN)
+        if presence == GPIO.HIGH:
+            return True
+        elif presence == GPIO.LOW:
+            return False
+        else:
+            raise SmartCrosswalkError("Invalid PIR pin reading")
 
     def is_button_pressed(self) -> bool:
         """
